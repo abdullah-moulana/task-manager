@@ -168,3 +168,8 @@ main {
   display: block;
   color: #125FCC;
 }
+
+.task-list {
+  display: grid;
+  gap: 12px;
+}
