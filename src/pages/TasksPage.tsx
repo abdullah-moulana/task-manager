@@ -1,11 +1,43 @@
+import { useEffect, useState } from 'react'
 import TaskCard from '../components/TaskCard'
+import { getTasks } from '../services/TaskService'
+import { useTaskStore } from '../store/taskStore'
 
 export default function TasksPage() {
+  const tasks = useTaskStore((state) => state.tasks)
+  const loaded = useTaskStore((state) => state.loaded)
+  const setTasks = useTaskStore((state) => state.setTasks)
+
+  const [loading, setLoading] = useState(!loaded)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (loaded) return
+
+    getTasks()
+      .then((data) => setTasks(data))
+      .catch(() => setError('Could not load tasks'))
+      .finally(() => setLoading(false))
+  }, [loaded, setTasks])
+
+  if (loading) return <p>Loading...</p>
+  if (error) return <p role="alert">{error}</p>
+
   return (
     <>
-      <h1>Tasks</h1>
-      <TaskCard title="Write tests" />
-      <TaskCard title="Write README" />
+      <h1>My Tasks</h1>
+      {tasks.length === 0 && <p>No tasks yet.</p>}
+      <div className="task-list">
+        {tasks.map((task) => (
+          <TaskCard
+            key={task.id}
+            title={task.title}
+            dueDate={task.dueDate}
+            priority={task.priority}
+            done={task.done}
+          />
+        ))}
+      </div>
     </>
   )
 }
