@@ -9,6 +9,7 @@ export default function TasksPage() {
   const loaded = useTaskStore((state) => state.loaded)
   const setTasks = useTaskStore((state) => state.setTasks)
   const deleteTask = useTaskStore((state) => state.deleteTask)
+  const toggleTask = useTaskStore((state) => state.toggleTask)
 
   const [loading, setLoading] = useState(!loaded)
   const [error, setError] = useState('')
@@ -40,6 +41,7 @@ export default function TasksPage() {
             priority={task.priority}
             done={task.done}
             onDelete={() => deleteTask(task.id)}
+            onToggle={() => toggleTask(task.id)}
           />
         ))}
       </div>

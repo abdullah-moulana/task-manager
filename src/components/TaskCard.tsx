@@ -6,9 +6,10 @@ interface TaskCardProps {
   priority: string
   done: boolean
   onDelete: () => void
+  onToggle: () => void
 }
 
-export default function TaskCard({ title, dueDate, priority, done, onDelete }: TaskCardProps) {
+export default function TaskCard({ title, dueDate, priority, done, onDelete, onToggle }: TaskCardProps) {
   const [confirming, setConfirming] = useState(false)
 
   return (
@@ -19,13 +20,18 @@ export default function TaskCard({ title, dueDate, priority, done, onDelete }: T
       <p>{done ? 'Done' : 'Pending'}</p>
 
       {confirming ? (
-        <div>
+        <>
           <p>Delete "{title}"?</p>
-          <button className="btn btn-primary" onClick={onDelete}>Yes, delete</button>
+          <button className="btn btn-primary" onClick={onDelete}>Yes, delete</button>{' '}
           <button className="btn btn-outline" onClick={() => setConfirming(false)}>Cancel</button>
-        </div>
+        </>
       ) : (
-        <button className="btn btn-outline" onClick={() => setConfirming(true)}>Delete</button>
+        <>
+          <button className="btn btn-primary" onClick={onToggle}>
+            {done ? 'Undo' : 'Mark done'}
+          </button>{' '}
+          <button className="btn btn-outline" onClick={() => setConfirming(true)}>Delete</button>
+        </>
       )}
     </article>
   )

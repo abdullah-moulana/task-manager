@@ -7,6 +7,7 @@ interface TaskState {
   setTasks: (tasks: Task[]) => void
   deleteTask: (id: number) => void
   addTask: (task: Task) => void
+  toggleTask: (id: number) => void
 }
 
 export const useTaskStore = create<TaskState>()((set) => ({
@@ -16,4 +17,10 @@ export const useTaskStore = create<TaskState>()((set) => ({
   deleteTask: (id) =>
     set((state) => ({ tasks: state.tasks.filter((task) => task.id !== id) })),
   addTask: (task) => set((state) => ({ tasks: [task, ...state.tasks] })),
+  toggleTask: (id) =>
+    set((state) => ({
+      tasks: state.tasks.map((task) =>
+        task.id === id ? { ...task, done: !task.done } : task,
+      ),
+    })),
 }))
