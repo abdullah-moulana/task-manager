@@ -7,6 +7,7 @@ export default function TasksPage() {
   const tasks = useTaskStore((state) => state.tasks)
   const loaded = useTaskStore((state) => state.loaded)
   const setTasks = useTaskStore((state) => state.setTasks)
+  const deleteTask = useTaskStore((state) => state.deleteTask)
 
   const [loading, setLoading] = useState(!loaded)
   const [error, setError] = useState('')
@@ -35,6 +36,7 @@ export default function TasksPage() {
             dueDate={task.dueDate}
             priority={task.priority}
             done={task.done}
+            onDelete={() => deleteTask(task.id)}
           />
         ))}
       </div>
