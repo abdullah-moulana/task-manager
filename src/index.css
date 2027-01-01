@@ -173,3 +173,12 @@ main {
   display: grid;
   gap: 12px;
 }
+
+.task-form { display: grid; gap: 8px; margin-bottom: 24px; }
+.task-form input, .task-form select {
+  padding: 10px;
+  border: 2px solid #1677FF;
+  border-radius: 8px;
+  font: inherit;
+}
+.btn:disabled { opacity: 0.5; }

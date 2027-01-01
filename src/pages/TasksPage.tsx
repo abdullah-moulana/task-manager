@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import AddTaskForm from '../components/AddTaskForm'
 import TaskCard from '../components/TaskCard'
 import { getTasks } from '../services/TaskService'
 import { useTaskStore } from '../store/taskStore'
@@ -27,6 +28,8 @@ export default function TasksPage() {
   return (
     <>
       <h1>My Tasks</h1>
+      <AddTaskForm />
+
       {tasks.length === 0 && <p>No tasks yet.</p>}
       <div className="task-list">
         {tasks.map((task) => (

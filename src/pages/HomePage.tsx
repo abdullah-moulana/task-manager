@@ -33,7 +33,7 @@ export default function HomePage() {
           <ul>
             {tasks.map((task) => (
               <li key={task.id}>
-                {task.title} - {task.done ? 'Done' : 'Pending'}
+                {task.title} - {task.done ? 'Don' : 'Pending'}
               </li>
             ))}
           </ul>
