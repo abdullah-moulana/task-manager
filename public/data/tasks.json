@@ -1,0 +1,12 @@
+[
+  { "id": 1, "title": "Read coursework brief", "dueDate": "2027-01-01", "priority": "High", "done": true },
+  { "id": 2, "title": "Create GitHub repository", "dueDate": "2027-01-01", "priority": "High", "done": true },
+  { "id": 3, "title": "Build the Home page", "dueDate": "2027-01-01", "priority": "High", "done": true },
+  { "id": 4, "title": "Build the tasks page", "dueDate": "2027-01-02", "priority": "High", "done": false },
+  { "id": 5, "title": "Add, edit and delete tasks", "dueDate": "2027-01-03", "priority": "High", "done": false },
+  { "id": 6, "title": "Make the login page", "dueDate": "2027-01-04", "priority": "High", "done": false },
+  { "id": 7, "title": "Write tests", "dueDate": "2027-01-04", "priority": "High", "done": false },
+  { "id": 8, "title": "Deploy to GitHub Pages", "dueDate": "2027-01-05", "priority": "High", "done": false },
+  { "id": 9, "title": "Write README and evidence PDF", "dueDate": "2027-01-06", "priority": "High", "done": false },
+  { "id": 10, "title": "Submit on Blackboard", "dueDate": "2027-01-06", "priority": "High", "done": false }
+]
