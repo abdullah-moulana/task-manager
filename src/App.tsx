@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import HomePage from './pages/HomePage'
 import TasksPage from './pages/TasksPage'
 import LoginPage from './pages/LoginPage'
+import Footer from './components/Footer'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
         </Routes>
       </main>
+      <Footer />
     </HashRouter>
   )
 }
